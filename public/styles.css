@@ -1328,18 +1328,31 @@ label {
   }
 
   .brand {
-    align-items: center;
-    margin-bottom: 4px;
-    text-align: center;
+    align-items: flex-start;
+    gap: 6px;
+    width: 100%;
+    margin-bottom: 8px;
+    text-align: left;
   }
 
   .brand img {
-    width: min(132px, 48vw);
+    width: min(178px, 58vw);
   }
 
   .brand strong,
   .brand small {
-    display: none;
+    display: block;
+  }
+
+  .brand strong {
+    max-width: 18rem;
+    font-size: 0.98rem;
+    line-height: 1.18;
+  }
+
+  .brand small {
+    font-size: 0.88rem;
+    line-height: 1.2;
   }
 
   .mobile-status-card {
