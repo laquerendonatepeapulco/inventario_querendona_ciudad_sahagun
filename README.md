@@ -88,18 +88,35 @@ Si tu servicio de cron no permite headers, tambien puedes llamar:
 https://tu-dominio.vercel.app/api/cron/shift-exit-alerts?secret=TU_CRON_SECRET
 ```
 
-## Migrar datos locales a Neon
+## Conectar Vercel con Neon
 
-Si ya tienes productos, usuarios, entradas, salidas y avisos en tu PostgreSQL local, puedes copiarlos a Neon sin usar `pg_dump`. Esto evita problemas de version entre PostgreSQL local y las herramientas instaladas.
+La aplicacion lee la conexion de PostgreSQL en este orden:
 
-El comando reemplaza los datos actuales de Neon por los datos de tu base local:
-
-```powershell
-$neonDb = "PEGA_AQUI_TU_CONNECTION_STRING_DE_NEON"
-npm run db:migrate:neon -- "$neonDb"
+```text
+POSTGRES_URL
+POSTGRES_PRISMA_URL
+DATABASE_URL
 ```
 
-El origen se toma de `DATABASE_URL` en tu `.env` local. El destino debe ser la cadena de conexion de Neon con password real, no una URL con `localhost`.
+Para Ciudad Sahagun usa una base Neon separada de Tepeapulco. En Vercel agrega la cadena de conexion de esa base en `DATABASE_URL` o, si ya existe `POSTGRES_URL`, verifica que apunte a la base correcta porque tiene prioridad.
+
+Despues de cambiar variables de entorno en Vercel hay que redeplegar el proyecto para que el servidor use la nueva conexion.
+
+## Copiar datos a Neon
+
+Si ya tienes productos, usuarios, entradas, salidas y avisos en otra base PostgreSQL/Neon, puedes copiarlos a la base nueva sin usar `pg_dump`. Esto evita problemas de version entre PostgreSQL local y las herramientas instaladas.
+
+El comando reemplaza los datos actuales de la base destino por los datos de la base origen:
+
+```powershell
+$env:SOURCE_DATABASE_URL = "PEGA_AQUI_LA_CONNECTION_STRING_DE_ORIGEN"
+$targetDb = "PEGA_AQUI_LA_CONNECTION_STRING_DE_CIUDAD_SAHAGUN"
+npm run db:migrate:neon -- "$targetDb"
+```
+
+El origen tambien puede tomarse de `DATABASE_URL` en tu `.env` local. El destino debe ser la cadena de conexion de Neon de Ciudad Sahagun con password real, no una URL con `localhost`.
+
+Antes de ejecutar confirma que origen y destino sean diferentes. El script borra primero los datos del destino y despues inserta la copia.
 
 ## Base de datos
 

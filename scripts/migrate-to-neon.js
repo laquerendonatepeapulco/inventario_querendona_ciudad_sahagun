@@ -6,8 +6,9 @@ const dotenv = require("dotenv");
 const rootDir = path.join(__dirname, "..");
 dotenv.config({ path: path.join(rootDir, ".env") });
 
-const sourceUrl = process.env.LOCAL_DATABASE_URL || process.env.DATABASE_URL;
+const sourceUrl = process.env.SOURCE_DATABASE_URL || process.env.LOCAL_DATABASE_URL || process.env.DATABASE_URL;
 const targetUrl = process.argv[2]
+  || process.env.TARGET_DATABASE_URL
   || process.env.NEON_DATABASE_URL
   || process.env.POSTGRES_URL
   || process.env.POSTGRES_PRISMA_URL
@@ -16,9 +17,9 @@ const targetUrl = process.argv[2]
 const tables = [
   ["users", ["id", "username", "password_hash", "salt", "name", "role", "label", "created_at"]],
   ["products", ["id", "name", "sku", "description", "category", "subcategory", "supplier", "stock", "min_stock", "cost", "price", "location", "created_at", "updated_at"]],
-  ["movements", ["id", "product_id", "product_name", "sku", "quantity", "unit_price", "unit_cost", "movement_type", "note", "created_by", "created_at"]],
-  ["purchase_entries", ["id", "product_id", "product_name", "sku", "category", "subcategory", "supplier", "quantity", "unit_cost", "total_cost", "note", "created_by", "created_at"]],
-  ["stock_alerts", ["id", "product_id", "product_name", "sku", "message", "status", "created_by", "resolved_by", "created_at", "resolved_at"]],
+  ["movements", ["id", "product_id", "product_name", "sku", "quantity", "unit_price", "unit_cost", "movement_type", "supplier_type", "measure_unit", "note", "created_by", "created_at"]],
+  ["purchase_entries", ["id", "product_id", "product_name", "sku", "category", "subcategory", "supplier", "quantity", "measure_unit", "unit_cost", "total_cost", "note", "created_by", "created_at"]],
+  ["stock_alerts", ["id", "product_id", "product_name", "sku", "message", "status", "created_by", "resolved_by", "created_at", "last_reported_at", "report_count", "notification_results", "resolved_at"], new Set(["notification_results"])],
   ["shift_exit_alert_runs", ["id", "shift_key", "shift_date", "bucket_minutes", "missing_users", "missing_user_ids", "notification_results", "created_at"], new Set(["notification_results"])],
   ["shift_exit_completion_notices", ["id", "shift_key", "shift_date", "user_id", "user_name", "username", "notification_results", "created_at"], new Set(["notification_results"])]
 ];
@@ -39,10 +40,10 @@ function connectionLabel(value) {
 
 function assertConnectionUrls() {
   if (!sourceUrl) {
-    throw new Error("No encontre DATABASE_URL en tu .env local.");
+    throw new Error("No encontre SOURCE_DATABASE_URL, LOCAL_DATABASE_URL o DATABASE_URL en tu .env.");
   }
   if (!targetUrl) {
-    throw new Error("Pasa la URL de Neon como argumento o guardala en NEON_DATABASE_URL.");
+    throw new Error("Pasa la URL destino como argumento o guardala en TARGET_DATABASE_URL/NEON_DATABASE_URL.");
   }
   if (isLocalUrl(targetUrl)) {
     throw new Error("La URL destino parece local. El destino debe ser Neon/Vercel/Supabase, no localhost.");
@@ -79,12 +80,27 @@ async function tableExists(client, table) {
   return Boolean(result.rows[0]?.name);
 }
 
+async function existingColumns(client, table) {
+  const result = await client.query(
+    `SELECT column_name
+     FROM information_schema.columns
+     WHERE table_schema = 'public'
+       AND table_name = $1`,
+    [table]
+  );
+  return new Set(result.rows.map((row) => row.column_name));
+}
+
 async function readRows(client, table, columns) {
   const exists = await tableExists(client, table);
-  if (!exists) return [];
+  if (!exists) return { columns: [], rows: [] };
 
-  const result = await client.query(`SELECT ${columns.join(", ")} FROM ${table}`);
-  return result.rows;
+  const availableColumns = await existingColumns(client, table);
+  const selectedColumns = columns.filter((column) => availableColumns.has(column));
+  if (!selectedColumns.length) return { columns: [], rows: [] };
+
+  const result = await client.query(`SELECT ${selectedColumns.join(", ")} FROM ${table}`);
+  return { columns: selectedColumns, rows: result.rows };
 }
 
 async function insertRows(client, table, columns, rows, jsonColumns = new Set()) {
@@ -112,14 +128,14 @@ async function main() {
   const targetClient = await target.connect();
 
   try {
-    console.log(`Origen local: ${connectionLabel(sourceUrl)}`);
+    console.log(`Origen: ${connectionLabel(sourceUrl)}`);
     console.log(`Destino Neon: ${connectionLabel(targetUrl)}`);
-    console.log("Leyendo datos locales...");
+    console.log("Leyendo datos de origen...");
 
     const data = [];
     for (const [table, columns, jsonColumns] of tables) {
-      const rows = await readRows(sourceClient, table, columns);
-      data.push({ table, columns, rows, jsonColumns: jsonColumns || new Set() });
+      const { columns: existingColumns, rows } = await readRows(sourceClient, table, columns);
+      data.push({ table, columns: existingColumns, rows, jsonColumns: jsonColumns || new Set() });
       console.log(`- ${table}: ${rows.length}`);
     }
 
@@ -145,7 +161,7 @@ async function main() {
     }
 
     await targetClient.query("COMMIT");
-    console.log("Migracion completada. Neon ya tiene los datos de tu base local.");
+    console.log("Migracion completada. Neon ya tiene los datos copiados.");
   } catch (error) {
     await targetClient.query("ROLLBACK").catch(() => {});
     throw error;
