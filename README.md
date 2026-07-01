@@ -118,6 +118,18 @@ El origen tambien puede tomarse de `DATABASE_URL` en tu `.env` local. El destino
 
 Antes de ejecutar confirma que origen y destino sean diferentes. El script borra primero los datos del destino y despues inserta la copia.
 
+## Copiar solo catalogo con stock en cero
+
+Para abrir Ciudad Sahagun con los mismos insumos de Tepeapulco pero sin cantidades, copia solo el catalogo de productos. Este comando borra productos, movimientos, compras y alertas del destino; despues inserta los mismos productos con `stock = 0`.
+
+```powershell
+$env:SOURCE_DATABASE_URL = "PEGA_AQUI_LA_CONNECTION_STRING_DE_TEPEAPULCO"
+$targetDb = "PEGA_AQUI_LA_CONNECTION_STRING_DE_CIUDAD_SAHAGUN"
+npm run db:copy:catalog-zero -- "$targetDb"
+```
+
+Este flujo mantiene nombre, SKU, categoria, subcategoria, proveedor, minimo, costo, precio y ubicacion. No copia historial operativo de Tepeapulco.
+
 ## Base de datos
 
 El servidor crea automaticamente las tablas si no existen y carga datos demo cuando la tabla de productos esta vacia. El archivo `schema.sql` tambien contiene el esquema por si prefieres ejecutarlo manualmente.

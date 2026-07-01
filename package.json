@@ -11,7 +11,8 @@
     "start": "node server.js",
     "dev": "node server.js",
     "db:init": "psql \"$DATABASE_URL\" -f schema.sql",
-    "db:migrate:neon": "node scripts/migrate-to-neon.js"
+    "db:migrate:neon": "node scripts/migrate-to-neon.js",
+    "db:copy:catalog-zero": "node scripts/copy-products-zero-stock.js"
   },
   "dependencies": {
     "dotenv": "^16.4.7",
