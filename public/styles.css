@@ -1328,15 +1328,27 @@ label {
   }
 
   .brand {
+    flex-direction: row;
     align-items: flex-start;
-    gap: 6px;
+    gap: 10px;
     width: 100%;
     margin-bottom: 8px;
     text-align: left;
   }
 
+  .brand > div:first-child {
+    flex: 0 0 auto;
+    line-height: 0;
+  }
+
+  .brand > div:last-child {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-top: 4px;
+  }
+
   .brand img {
-    width: min(178px, 58vw);
+    width: min(138px, 38vw);
   }
 
   .brand strong,
@@ -1345,13 +1357,13 @@ label {
   }
 
   .brand strong {
-    max-width: 18rem;
-    font-size: 0.98rem;
-    line-height: 1.18;
+    max-width: 13rem;
+    font-size: 0.9rem;
+    line-height: 1.16;
   }
 
   .brand small {
-    font-size: 0.88rem;
+    font-size: 0.82rem;
     line-height: 1.2;
   }
 
@@ -1754,7 +1766,7 @@ label {
   }
 
   .brand img {
-    max-height: 78px;
+    max-height: 64px;
     object-fit: contain;
   }
 
@@ -1839,6 +1851,22 @@ label {
   .login-card h1 {
     font-size: 1.9rem;
     overflow-wrap: anywhere;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand img {
+    width: min(124px, 36vw);
+  }
+
+  .brand strong {
+    font-size: 0.84rem;
+  }
+
+  .brand small {
+    font-size: 0.78rem;
   }
 
   .metrics-grid {
