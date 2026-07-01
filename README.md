@@ -1,4 +1,4 @@
-# inventario_querendona con PostgreSQL
+# inventario_querendona_ciudad_sahagun con PostgreSQL
 
 Sistema de inventario con login, roles, API en Node/Express y base de datos PostgreSQL.
 
@@ -12,14 +12,14 @@ Sistema de inventario con login, roles, API en Node/Express y base de datos Post
 1. Crea la base de datos:
 
 ```sql
-CREATE DATABASE inventario_querendona;
+CREATE DATABASE inventario_querendona_ciudad_sahagun;
 ```
 
 2. Copia `.env.example` como `.env` y ajusta tu conexion:
 
 ```env
 PORT=3000
-DATABASE_URL=postgres://postgres:postgres@localhost:5432/inventario_querendona
+DATABASE_URL=postgres://postgres:postgres@localhost:5432/inventario_querendona_ciudad_sahagun
 ```
 
 3. Instala dependencias:

@@ -1,5 +1,5 @@
-const AUTH_TOKEN_KEY = "inventario_querendona-token";
-const AUTH_USER_KEY = "inventario_querendona-user";
+const AUTH_TOKEN_KEY = "inventario_querendona_ciudad_sahagun-token";
+const AUTH_USER_KEY = "inventario_querendona_ciudad_sahagun-user";
 
 function getToken() {
   return localStorage.getItem(AUTH_TOKEN_KEY);

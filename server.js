@@ -1351,7 +1351,7 @@ async function loadIncomeReport(from, to) {
 
 async function buildIncomeReportWorkbook(report) {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = "Inventario La Querendona";
+  workbook.creator = "Inventario La Querendona Ciudad Sahagun";
   workbook.created = new Date();
   workbook.modified = new Date();
 
@@ -1359,7 +1359,7 @@ async function buildIncomeReportWorkbook(report) {
   sheet.properties.defaultRowHeight = 20;
 
   sheet.mergeCells("A1:I1");
-  sheet.getCell("A1").value = "Reporte de ingresos - Inventario La Querendona";
+  sheet.getCell("A1").value = "Reporte de ingresos - Inventario La Querendona Ciudad Sahagun";
   sheet.getCell("A1").font = { bold: true, size: 16, color: { argb: "FFFFFFFF" } };
   sheet.getCell("A1").fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF156B73" } };
   sheet.getCell("A1").alignment = { horizontal: "center" };
@@ -1513,7 +1513,7 @@ async function loadExitReport(from, to) {
 
 async function buildExitReportWorkbook(report) {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = "Inventario La Querendona";
+  workbook.creator = "Inventario La Querendona Ciudad Sahagun";
   workbook.created = new Date();
   workbook.modified = new Date();
 
@@ -1521,7 +1521,7 @@ async function buildExitReportWorkbook(report) {
   sheet.properties.defaultRowHeight = 20;
 
   sheet.mergeCells("A1:M1");
-  sheet.getCell("A1").value = "Reporte de uso de insumos - Inventario La Querendona";
+  sheet.getCell("A1").value = "Reporte de uso de insumos - Inventario La Querendona Ciudad Sahagun";
   sheet.getCell("A1").font = { bold: true, size: 16, color: { argb: "FFFFFFFF" } };
   sheet.getCell("A1").fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF156B73" } };
   sheet.getCell("A1").alignment = { horizontal: "center" };
@@ -1709,7 +1709,7 @@ async function loadPurchaseReport(from, to, filters = {}) {
 
 async function buildPurchaseReportWorkbook(report) {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = "Inventario La Querendona";
+  workbook.creator = "Inventario La Querendona Ciudad Sahagun";
   workbook.created = new Date();
   workbook.modified = new Date();
 
@@ -1717,7 +1717,7 @@ async function buildPurchaseReportWorkbook(report) {
   sheet.properties.defaultRowHeight = 20;
 
   sheet.mergeCells("A1:L1");
-  sheet.getCell("A1").value = "Reporte de entradas y compras - Inventario La Querendona";
+  sheet.getCell("A1").value = "Reporte de entradas y compras - Inventario La Querendona Ciudad Sahagun";
   sheet.getCell("A1").font = { bold: true, size: 16, color: { argb: "FFFFFFFF" } };
   sheet.getCell("A1").fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF156B73" } };
   sheet.getCell("A1").alignment = { horizontal: "center" };
@@ -1827,7 +1827,7 @@ async function buildProductsWorkbook(products, category = "Todas") {
   // TITULO
   sheet.mergeCells("A1:H1");
   const titleRow = sheet.getCell("A1");
-  titleRow.value = "Inventario La Querendona";
+  titleRow.value = "Inventario La Querendona Ciudad Sahagun";
   titleRow.font = {
     bold: true,
     size: 16
@@ -2143,7 +2143,7 @@ function stockComparisonStatus(item) {
 
 async function buildStockComparisonWorkbook(report) {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = "Inventario La Querendona";
+  workbook.creator = "Inventario La Querendona Ciudad Sahagun";
   workbook.created = new Date();
   workbook.modified = new Date();
 
@@ -2151,7 +2151,7 @@ async function buildStockComparisonWorkbook(report) {
   sheet.properties.defaultRowHeight = 20;
 
   sheet.mergeCells("A1:K1");
-  sheet.getCell("A1").value = "Comparativa de entradas y usos - Inventario La Querendona";
+  sheet.getCell("A1").value = "Comparativa de entradas y usos - Inventario La Querendona Ciudad Sahagun";
   sheet.getCell("A1").font = { bold: true, size: 16, color: { argb: "FFFFFFFF" } };
   sheet.getCell("A1").fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF156B73" } };
   sheet.getCell("A1").alignment = { horizontal: "center" };
@@ -2305,7 +2305,7 @@ async function loadProfitReport(from, to) {
 
 async function buildProfitReportWorkbook(report) {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = "Inventario La Querendona";
+  workbook.creator = "Inventario La Querendona Ciudad Sahagun";
   workbook.created = new Date();
   workbook.modified = new Date();
 
@@ -2313,7 +2313,7 @@ async function buildProfitReportWorkbook(report) {
   sheet.properties.defaultRowHeight = 20;
 
   sheet.mergeCells("A1:L1");
-  sheet.getCell("A1").value = "Reporte de utilidad - Inventario La Querendona";
+  sheet.getCell("A1").value = "Reporte de utilidad - Inventario La Querendona Ciudad Sahagun";
   sheet.getCell("A1").font = { bold: true, size: 16, color: { argb: "FFFFFFFF" } };
   sheet.getCell("A1").fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF156B73" } };
   sheet.getCell("A1").alignment = { horizontal: "center" };
@@ -4210,7 +4210,7 @@ async function start() {
   await ensureReady({ scheduler: true });
 
   app.listen(port, () => {
-    console.log(`inventario_querendona listo en http://localhost:${port}`);
+    console.log(`inventario_querendona_ciudad_sahagun listo en http://localhost:${port}`);
   });
 }
 

@@ -1,5 +1,5 @@
 {
-  "name": "inventario_querendona-postgresql",
+  "name": "inventario_querendona_ciudad_sahagun-postgresql",
   "version": "1.0.0",
   "private": true,
   "description": "Sistema de inventario con login, roles y PostgreSQL.",
